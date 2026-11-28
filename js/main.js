@@ -24,33 +24,33 @@ window.addEventListener("unhandledrejection", (ev) => {
   if (b && ev?.reason) b.textContent = "⚠️ 通信/処理エラー: " + (ev.reason?.message || ev.reason);
 });
 
-import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261128_152807";
-import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261128_152807";
-import { getRealWorldEnv } from "./systems/environment.js?v=20261128_152807";
-import { audioEngine } from "./systems/audioEngine.js?v=20261128_152807";
-import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261128_152807";
-import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261128_152807";
+import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261128_214151";
+import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261128_214151";
+import { getRealWorldEnv } from "./systems/environment.js?v=20261128_214151";
+import { audioEngine } from "./systems/audioEngine.js?v=20261128_214151";
+import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261128_214151";
+import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261128_214151";
 import {
   BOATS, FUEL_PRICE_PER_L, SHOP_ITEMS, PART_TIME_JOBS,
   getJobRankInfo, getActiveBoat, getBestBoatTier, getEquippedStats, applyBankInterest
-} from "./systems/economy.js?v=20261128_152807";
-import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261128_152807";
+} from "./systems/economy.js?v=20261128_214151";
+import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261128_214151";
 import {
   BUSINESS_DEFS, FARM_EXPAND_PRICES, getPortLevel, isBusinessOpen, autoOmakaseStock, syncBusinessProgress, getFarmDurationMs, harvestFarmPlot, ensureDailyOrders, PRICE_STRATEGIES, BIZ_UPGRADES, ensureBizState, getItemFreshness, getFreshnessEffect, getBizMetrics, getUpgradeCost, upgradeBizFacility, refreshBizIce, stockSingleToBiz, serveGuestOrder
-} from "./systems/business.js?v=20261128_152807";
-import { startShopView, stopShopView } from "./systems/shopView.js?v=20261128_152807";
-import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261128_152807";
+} from "./systems/business.js?v=20261128_214151";
+import { startShopView, stopShopView } from "./systems/shopView.js?v=20261128_214151";
+import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261128_214151";
 import {
   getTotalPearls, isMonthlyPassActive, isWeeklyPassActive, canClaimAnyPass, checkFreePearlMilestones, grantMonthlyPass, grantWeeklyPass, PEARL_PACKS, MONTHLY_PASS_DEF, WEEKLY_PASS_DEF
-} from "./systems/pearlShop.js?v=20261128_152807";
-import { loadGachaBanners } from "./systems/gacha.js?v=20261128_152807";
-import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261128_152807";
-import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261128_152807";
-import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261128_152807";
+} from "./systems/pearlShop.js?v=20261128_214151";
+import { loadGachaBanners } from "./systems/gacha.js?v=20261128_214151";
+import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261128_214151";
+import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261128_214151";
+import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261128_214151";
 import {
   loadSpeciesMaster, getAllSpecies, getSpeciesById, rollCatch, rollShellfish, rollNetHaul, getShellMethodForArea
-} from "./systems/fishingEngine.js?v=20261128_152807";
-import { FishingScene } from "./scenes/fishingScene.js?v=20261128_152807";
+} from "./systems/fishingEngine.js?v=20261128_214151";
+import { FishingScene } from "./scenes/fishingScene.js?v=20261128_214151";
 
 
 // ===== オンライン／オフライン履歴 ＆ 右上人数バッジ同期 ＆ 「合わせる」スタミナ消費 =====
@@ -122,6 +122,9 @@ let globalChatCache = [];
 let loungeChatCache = [];
 let friendsCache = {};
 let friendReqsCache = {};
+let incomingTransfersCache = {};
+let activeBankTab = "account";
+const claimingTransferIds = new Set();
 let activeChatTab = "global";   // global | lounge | friends
 let activeLoungeTab = "canteen"; // canteen | rest
 let activePearlTab = "buy";     // buy | use
@@ -542,7 +545,7 @@ function updateHud() {
   const save = currentSave();
   if (!save) return;
   ensureSaveDefaults(save);
-  const hasOfficeNotif = syncBusinessProgress(save) || Object.keys(friendReqsCache).length > 0;
+  const hasOfficeNotif = syncBusinessProgress(save) || Object.keys(friendReqsCache).length > 0 || Object.keys(incomingTransfersCache).length > 0;
   const stats = getEquippedStats(save);
   const boat = getActiveBoat(save);
 
@@ -1502,7 +1505,7 @@ function openOfficeModal() {
       <button class="office-btn" id="off-farm">🐟 養殖場<span>${readyFarms > 0 ? `✨ 収穫OK ${readyFarms}枠！` : `生け簀 ${save.farm.maxPlots}枠`}</span></button>
       <button class="office-btn" id="off-gacha">🎰 ガチャ＆交換所<span>🐚貝殻 ${save.shells || 0}個</span></button>
       <button class="office-btn" id="off-orders">📋 納品依頼<span>高単価で評判UP</span></button>
-      <button class="office-btn" id="off-bank">🏦 漁協バンク<span>預金 ¥${(save.bank?.ordinary || 0).toLocaleString()}</span></button>
+      <button class="office-btn" id="off-bank">🏦 漁協バンク<span>${Object.keys(incomingTransfersCache || {}).length > 0 ? `📬 振込あり(${Object.keys(incomingTransfersCache).length}件)！` : `預金 ¥${(save.bank?.ordinary || 0).toLocaleString()}`}</span></button>
       <button class="office-btn" id="off-prof">👤 プロフ編集<span>称号・自己紹介${reqCount ? ` / 申請${reqCount}` : ""}</span></button>
       <button class="office-btn" id="off-dex">📖 生き物図鑑<span>全${dexAll}種コレクション</span></button>
       <button class="office-btn" id="off-rank">🏆 ランキング<span>全5部門</span></button>
@@ -2714,21 +2717,295 @@ function openCoolerModal() {
 
 function openBankModal() {
   const save = currentSave(), bank = applyBankInterest(save);
+  const incomingEntries = Object.entries(incomingTransfersCache || {})
+    .filter(([, v]) => v && Number(v.amount) > 0 && !v.claimed)
+    .sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+  const incomingCount = incomingEntries.length;
+  const incomingTotal = incomingEntries.reduce((s, [, v]) => s + (Number(v.amount) || 0), 0);
+
+  const friendList = Object.entries(friendsCache || {}).map(([uidKey, f]) => ({
+    uid: f?.uid || uidKey,
+    name: f?.name || "漁師",
+    online: Boolean(remotePlayersCache?.[f?.uid || uidKey])
+  }));
+
+  const tabsHtml = `
+    <div class="shop-tabs">
+      <button class="shop-tab ${activeBankTab === "account" ? "active" : ""}" data-btab="account">💰 預金・ローン</button>
+      <button class="shop-tab ${activeBankTab === "transfer" ? "active" : ""}" data-btab="transfer">💸 フレンド送金${incomingCount > 0 ? ` (${incomingCount})` : ""}</button>
+    </div>
+  `;
+
+  const noticeBanner = (incomingCount > 0 && activeBankTab !== "transfer")
+    ? `<div class="bank-box" style="border-color:rgba(56,229,154,0.6);background:rgba(16,185,129,0.12);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+         <div><strong>📬 フレンドから振込が${incomingCount}件届いています！</strong><div class="muted">合計 ¥${incomingTotal.toLocaleString()}</div></div>
+         <button class="btn-primary" id="bank-jump-transfer">受け取る</button>
+       </div>`
+    : "";
+
+  let bodyHtml = "";
+  if (activeBankTab === "account") {
+    bodyHtml = `
+      ${noticeBanner}
+      <div class="bank-box">
+        <strong>💰 普通預金（日利 0.2% 自動複利）</strong>
+        <div>預金残高: <strong>¥${bank.ordinary.toLocaleString()}</strong> / 手持ち: ¥${save.money.toLocaleString()}</div>
+        <div class="btn-row">
+          <button class="btn-sub" id="bank-dep-10k">1万円預ける</button>
+          <button class="btn-sub" id="bank-dep-all">全額預ける</button>
+          <button class="btn-primary" id="bank-wd-10k">1万円引出</button>
+          <button class="btn-primary" id="bank-wd-all">全額引出</button>
+        </div>
+      </div>
+      <div class="bank-box">
+        <strong>📄 漁協ローン（日利 0.3%・上限100万円）</strong>
+        <div>借入残高: <strong style="color:#ff7b7b;">¥${bank.loan.toLocaleString()}</strong></div>
+        <div class="btn-row">
+          <button class="btn-primary" id="loan-borrow-50k">5万円借りる</button>
+          <button class="btn-primary" id="loan-borrow-200k">20万円借りる</button>
+          <button class="btn-sub" id="loan-repay-50k">5万円返済</button>
+          <button class="btn-sub" id="loan-repay-all">一括返済</button>
+        </div>
+      </div>
+    `;
+  } else {
+    const inboxHtml = incomingCount > 0
+      ? incomingEntries.map(([id, tr]) => {
+          const dt = new Date(tr.ts || Date.now());
+          const dateStr = `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`;
+          const noteHtml = tr.note ? `<div style="font-size:12px;color:#fde68a;margin-top:2px;">「${escapeHtml(tr.note)}」</div>` : "";
+          return `
+            <div class="list-row" style="align-items:center;">
+              <div>
+                <strong>${escapeHtml(tr.fromName || "漁師")}</strong> <span class="muted" style="font-size:11px;">${dateStr}</span>
+                <div style="font-size:14px;font-weight:800;color:#38e59a;">+ ¥${Number(tr.amount).toLocaleString()}</div>
+                ${noteHtml}
+              </div>
+              <button class="btn-primary" data-claim-tr="${id}">受け取る</button>
+            </div>
+          `;
+        }).join("")
+      : `<div class="muted">現在、未受取の振込はありません。</div>`;
+
+    const friendOptsHtml = friendList.length > 0
+      ? friendList.map((f) => `<option value="${escapeHtml(f.uid)}">${f.online ? "🟢" : "⚪"} ${escapeHtml(f.name)}</option>`).join("")
+      : "";
+
+    const sendFormHtml = friendList.length > 0
+      ? `
+        <div style="display:grid;gap:8px;margin-top:6px;">
+          <div class="muted" style="font-size:12px;">手持ち: <strong>¥${save.money.toLocaleString()}</strong> ／ 預金: <strong>¥${bank.ordinary.toLocaleString()}</strong></div>
+          <label style="font-size:12px;">送金先フレンド
+            <select id="bank-tr-to" class="field-input" style="margin-top:3px;">${friendOptsHtml}</select>
+          </label>
+          <label style="font-size:12px;">出金元
+            <select id="bank-tr-src" class="field-input" style="margin-top:3px;">
+              <option value="money">👛 手持ちから（¥${save.money.toLocaleString()}）</option>
+              <option value="ordinary">🏦 普通預金から（¥${bank.ordinary.toLocaleString()}）</option>
+            </select>
+          </label>
+          <label style="font-size:12px;">送金額（¥1,000〜¥5,000,000）
+            <input type="number" id="bank-tr-amt" class="field-input" min="1000" max="5000000" step="1000" value="10000" style="margin-top:3px;" />
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn-mini" data-qamt="5000">¥5,000</button>
+            <button type="button" class="btn-mini" data-qamt="10000">¥1万</button>
+            <button type="button" class="btn-mini" data-qamt="50000">¥5万</button>
+            <button type="button" class="btn-mini" data-qamt="100000">¥10万</button>
+          </div>
+          <label style="font-size:12px;">一言メモ（任意・40文字まで）
+            <input type="text" id="bank-tr-note" class="field-input" maxlength="40" placeholder="例：船代の足しにしてね！" style="margin-top:3px;" />
+          </label>
+          <div id="bank-tr-preview" style="font-size:12px;color:#cbd5e1;background:rgba(15,23,42,0.55);padding:8px 10px;border-radius:8px;">
+            手数料(3%・最低¥100)：¥300 ／ 合計引落：<strong>¥10,300</strong>
+          </div>
+          <button type="button" class="btn-primary" id="bank-tr-send" style="padding:10px;">💸 フレンドへ送金する</button>
+        </div>
+      `
+      : `<div class="muted" style="margin-top:4px;">送金できるフレンドがまだいません。右下の💬→フレンドから申請してみよう！</div>`;
+
+    bodyHtml = `
+      <div class="bank-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>📬 届いた振込（${incomingCount}件）</strong>
+          ${incomingCount >= 2 ? `<button class="btn-warn" id="bank-claim-all" style="padding:5px 10px;font-size:12px;">すべて受取 (¥${incomingTotal.toLocaleString()})</button>` : ""}
+        </div>
+        ${inboxHtml}
+      </div>
+      <div class="bank-box">
+        <strong>💸 フレンドへ送金（手数料 3%・最低¥100）</strong>
+        ${sendFormHtml}
+      </div>
+    `;
+  }
+
   openModal("🏦 漁協バンク（ゆるめ快適設定）", `
-    <div class="bank-box"><strong>💰 普通預金（日利 0.2% 自動複利）</strong><div>預金残高: <strong>¥${bank.ordinary.toLocaleString()}</strong> / 手持ち: ¥${save.money.toLocaleString()}</div><div class="btn-row"><button class="btn-sub" id="bank-dep-10k">1万円預ける</button><button class="btn-sub" id="bank-dep-all">全額預ける</button><button class="btn-primary" id="bank-wd-10k">1万円引出</button><button class="btn-primary" id="bank-wd-all">全額引出</button></div></div>
-    <div class="bank-box"><strong>📄 漁協ローン（日利 0.3%・上限100万円）</strong><div>借入残高: <strong style="color:#ff7b7b;">¥${bank.loan.toLocaleString()}</strong></div><div class="btn-row"><button class="btn-primary" id="loan-borrow-50k">5万円借りる</button><button class="btn-primary" id="loan-borrow-200k">20万円借りる</button><button class="btn-sub" id="loan-repay-50k">5万円返済</button><button class="btn-sub" id="loan-repay-all">一括返済</button></div></div>
+    ${tabsHtml}
+    ${bodyHtml}
     <button class="btn-mini" id="bank-back-office" style="padding:8px;">← 事務所へ戻る</button>
-  `);
+  `, "bank");
+
   const done = () => { save.lastPlayedAt = Date.now(); persistSlots(slots, true); updateHud(); audioEngine.playCash(); openBankModal(); };
   $("bank-back-office").onclick = openOfficeModal;
-  $("bank-dep-10k").onclick = () => { if (save.money >= 10000) { save.money -= 10000; bank.ordinary += 10000; done(); } };
-  $("bank-dep-all").onclick = () => { if (save.money > 0) { bank.ordinary += save.money; save.money = 0; done(); } };
-  $("bank-wd-10k").onclick = () => { const v = Math.min(10000, bank.ordinary); if (v > 0) { bank.ordinary -= v; save.money += v; done(); } };
-  $("bank-wd-all").onclick = () => { if (bank.ordinary > 0) { save.money += bank.ordinary; bank.ordinary = 0; done(); } };
-  $("loan-borrow-50k").onclick = () => { if (bank.loan + 50000 <= 1000000) { bank.loan += 50000; save.money += 50000; done(); } };
-  $("loan-borrow-200k").onclick = () => { if (bank.loan + 200000 <= 1000000) { bank.loan += 200000; save.money += 200000; done(); } };
-  $("loan-repay-50k").onclick = () => { const v = Math.min(50000, bank.loan, save.money); if (v > 0) { bank.loan -= v; save.money -= v; done(); } };
-  $("loan-repay-all").onclick = () => { const v = Math.min(bank.loan, save.money); if (v > 0) { bank.loan -= v; save.money -= v; done(); } };
+  $("modal-body").querySelectorAll("[data-btab]").forEach((btn) => {
+    btn.onclick = () => { activeBankTab = btn.dataset.btab; openBankModal(); };
+  });
+
+  if ($("bank-jump-transfer")) {
+    $("bank-jump-transfer").onclick = () => { activeBankTab = "transfer"; openBankModal(); };
+  }
+
+  if (activeBankTab === "account") {
+    $("bank-dep-10k").onclick = () => { if (save.money >= 10000) { save.money -= 10000; bank.ordinary += 10000; done(); } };
+    $("bank-dep-all").onclick = () => { if (save.money > 0) { bank.ordinary += save.money; save.money = 0; done(); } };
+    $("bank-wd-10k").onclick = () => { const v = Math.min(10000, bank.ordinary); if (v > 0) { bank.ordinary -= v; save.money += v; done(); } };
+    $("bank-wd-all").onclick = () => { if (bank.ordinary > 0) { save.money += bank.ordinary; bank.ordinary = 0; done(); } };
+    $("loan-borrow-50k").onclick = () => { if (bank.loan + 50000 <= 1000000) { bank.loan += 50000; save.money += 50000; done(); } };
+    $("loan-borrow-200k").onclick = () => { if (bank.loan + 200000 <= 1000000) { bank.loan += 200000; save.money += 200000; done(); } };
+    $("loan-repay-50k").onclick = () => { const v = Math.min(50000, bank.loan, save.money); if (v > 0) { bank.loan -= v; save.money -= v; done(); } };
+    $("loan-repay-all").onclick = () => { const v = Math.min(bank.loan, save.money); if (v > 0) { bank.loan -= v; save.money -= v; done(); } };
+    return;
+  }
+
+  // 単体受取
+  const handleClaimOne = async (id, btnEl = null) => {
+    if (!id || claimingTransferIds.has(id)) return 0;
+    claimingTransferIds.add(id);
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "受取中..."; }
+    try {
+      const res = await claimBankTransfer(id);
+      if (!res.ok) {
+        audioEngine.playFail();
+        alert(res.msg || "受取に失敗しました");
+        return 0;
+      }
+      const amt = Math.max(0, Math.floor(Number(res.data?.amount) || 0));
+      if (amt > 0) {
+        save.money += amt;
+        save.lastPlayedAt = Date.now();
+        persistSlots(slots, true);
+        updateHud();
+      }
+      return amt;
+    } finally {
+      claimingTransferIds.delete(id);
+    }
+  };
+
+  $("modal-body").querySelectorAll("[data-claim-tr]").forEach((btn) => {
+    btn.onclick = async () => {
+      const id = btn.dataset.claimTr;
+      const got = await handleClaimOne(id, btn);
+      if (got > 0) {
+        audioEngine.playCash();
+        if ($("status-banner")) $("status-banner").textContent = `💸 振込 ¥${got.toLocaleString()} を受け取りました！`;
+        openBankModal();
+      }
+    };
+  });
+
+  if ($("bank-claim-all")) {
+    $("bank-claim-all").onclick = async () => {
+      const btn = $("bank-claim-all");
+      btn.disabled = true;
+      btn.textContent = "受取中...";
+      let totalGot = 0;
+      for (const [id] of incomingEntries) {
+        totalGot += await handleClaimOne(id);
+      }
+      if (totalGot > 0) {
+        audioEngine.playCash();
+        if ($("status-banner")) $("status-banner").textContent = `💸 振込合計 ¥${totalGot.toLocaleString()} を受け取りました！`;
+      }
+      openBankModal();
+    };
+  }
+
+  // 送金フォーム制御
+  const amtEl = $("bank-tr-amt");
+  const prevEl = $("bank-tr-preview");
+  const calcFee = (amt) => Math.max(100, Math.round(amt * 0.03));
+  const refreshPreview = () => {
+    if (!amtEl || !prevEl) return;
+    const amt = Math.max(0, Math.floor(Number(amtEl.value) || 0));
+    const fee = amt >= 1000 ? calcFee(amt) : 0;
+    const total = amt + fee;
+    prevEl.innerHTML = amt >= 1000
+      ? `送金額：¥${amt.toLocaleString()} ＋ 手数料(3%)：¥${fee.toLocaleString()} ＝ 合計引落：<strong>¥${total.toLocaleString()}</strong>`
+      : `<span style="color:#ff7b7b;">※¥1,000以上を入力してください</span>`;
+  };
+  if (amtEl) {
+    amtEl.oninput = refreshPreview;
+    refreshPreview();
+  }
+  $("modal-body").querySelectorAll("[data-qamt]").forEach((b) => {
+    b.onclick = () => {
+      if (amtEl) {
+        amtEl.value = b.dataset.qamt;
+        refreshPreview();
+      }
+    };
+  });
+
+  if ($("bank-tr-send")) {
+    let sending = false;
+    $("bank-tr-send").onclick = async () => {
+      if (sending) return;
+      const toUid = $("bank-tr-to")?.value;
+      const toName = $("bank-tr-to")?.selectedOptions?.[0]?.textContent?.replace(/^[🟢⚪]\s*/, "") || "フレンド";
+      const srcType = $("bank-tr-src")?.value || "money";
+      const amt = Math.floor(Number(amtEl?.value) || 0);
+      const note = ($("bank-tr-note")?.value || "").trim();
+
+      if (!toUid) { alert("送金先フレンドを選択してください"); return; }
+      if (amt < 1000 || amt > 5000000) { alert("送金額は ¥1,000〜¥5,000,000 の範囲で入力してください"); return; }
+
+      const fee = calcFee(amt);
+      const totalCost = amt + fee;
+      const available = srcType === "ordinary" ? bank.ordinary : save.money;
+      if (available < totalCost) {
+        audioEngine.playFail();
+        alert(`残高不足です（合計 ¥${totalCost.toLocaleString()} 必要／現在 ¥${available.toLocaleString()}）`);
+        return;
+      }
+
+      if (!confirm(`${toName} さんへ ¥${amt.toLocaleString()} を送金しますか？\n（手数料 ¥${fee.toLocaleString()} ／ 合計引落 ¥${totalCost.toLocaleString()}）`)) {
+        return;
+      }
+
+      sending = true;
+      const sendBtn = $("bank-tr-send");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "送金中...";
+      try {
+        const res = await sendBankTransfer(toUid, {
+          fromName: save.name,
+          amount: amt,
+          fee,
+          note
+        });
+        if (!res.ok) {
+          audioEngine.playFail();
+          alert(res.msg || "送金に失敗しました");
+          return;
+        }
+        if (srcType === "ordinary") bank.ordinary -= totalCost;
+        else save.money -= totalCost;
+        save.lastPlayedAt = Date.now();
+        persistSlots(slots, true);
+        updateHud();
+        audioEngine.playCash();
+        alert(`✅ ${toName} さんへ ¥${amt.toLocaleString()} を送金しました！`);
+        openBankModal();
+      } finally {
+        sending = false;
+        if (sendBtn && sendBtn.isConnected) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "💸 フレンドへ送金する";
+        }
+      }
+    };
+  }
 }
 
 function openDexModal() {
@@ -3006,6 +3283,18 @@ async function boot() {
     if (Object.keys(map).length > 0 && activeSlotIndex >= 0) {
       updateHud();
       showLiveTicker("🤝 フレンド申請が届いています！右下の💬→フレンドから確認");
+    }
+  });
+  subscribeBankTransfers((map) => {
+    const prevCount = Object.keys(incomingTransfersCache || {}).length;
+    incomingTransfersCache = map || {};
+    const nextCount = Object.keys(incomingTransfersCache).length;
+    if (activeSlotIndex >= 0) {
+      updateHud();
+      if (nextCount > prevCount) {
+        showLiveTicker("💸 フレンドから振込が届いています！🏢事務所→🏦漁協バンクで確認");
+      }
+      if (activeModalType === "bank") openBankModal();
     }
   });
 

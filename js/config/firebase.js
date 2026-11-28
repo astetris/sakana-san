@@ -290,6 +290,58 @@ export function subscribeFriendRequests(callback) {
   return onValue(ref(rtdb, `friend_requests/${currentUid}`), (snap) => callback(snap.val() || {}));
 }
 
+// ===== 漁協バンク：フレンド送金＆受取ボックス =====
+export async function sendBankTransfer(toUid, payload = {}) {
+  if (!ready || !currentUid) return { ok: false, msg: "オンライン接続が必要です" };
+  if (!toUid || toUid === currentUid) return { ok: false, msg: "自分自身には送金できません" };
+  const amount = Math.floor(Number(payload.amount) || 0);
+  if (amount < 1000) return { ok: false, msg: "送金額は¥1,000以上を指定してください" };
+  try {
+    const newRef = push(ref(rtdb, `bank_transfers/${toUid}`));
+    await set(newRef, {
+      fromUid: currentUid,
+      fromName: String(payload.fromName || "漁師").slice(0, 24),
+      amount,
+      fee: Math.max(0, Math.floor(Number(payload.fee) || 0)),
+      note: String(payload.note || "").trim().slice(0, 40),
+      ts: Date.now(),
+      claimed: false
+    });
+    return { ok: true, id: newRef.key };
+  } catch (e) {
+    console.warn("銀行送金エラー:", e);
+    return { ok: false, msg: "送金に失敗しました（RTDBルールに bank_transfers があるか確認してください）" };
+  }
+}
+
+export function subscribeBankTransfers(callback) {
+  if (!ready || !currentUid) return () => {};
+  return onValue(ref(rtdb, `bank_transfers/${currentUid}`), (snap) => callback(snap.val() || {}));
+}
+
+export async function claimBankTransfer(transferId) {
+  if (!ready || !currentUid || !transferId) return { ok: false, msg: "オンライン接続が必要です" };
+  try {
+    const tRef = ref(rtdb, `bank_transfers/${currentUid}/${transferId}`);
+    const pre = await get(tRef);
+    if (!pre.exists()) return { ok: false, msg: "この振込はすでに受取済みです" };
+    const tx = await runTransaction(tRef, (cur) => {
+      if (cur === null) return null;
+      if (cur.claimed) return;
+      return { ...cur, claimed: true, claimedAt: Date.now() };
+    });
+    const val = tx.snapshot.val();
+    if (!tx.committed || !val || !val.claimed) {
+      return { ok: false, msg: "すでに受取済みです" };
+    }
+    await remove(tRef);
+    return { ok: true, data: val };
+  } catch (e) {
+    console.warn("銀行受取エラー:", e);
+    return { ok: false, msg: "受取処理に失敗しました" };
+  }
+}
+
 // ===== Phase 6: 真珠＆月額パス引換コード（管理人発行→ユーザー引換） =====
 export async function createRedeemCode(code, payload) {
   if (!ready) return false;
