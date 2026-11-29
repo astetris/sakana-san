@@ -24,33 +24,33 @@ window.addEventListener("unhandledrejection", (ev) => {
   if (b && ev?.reason) b.textContent = "⚠️ 通信/処理エラー: " + (ev.reason?.message || ev.reason);
 });
 
-import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261128_214151";
-import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261128_214151";
-import { getRealWorldEnv } from "./systems/environment.js?v=20261128_214151";
-import { audioEngine } from "./systems/audioEngine.js?v=20261128_214151";
-import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261128_214151";
-import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261128_214151";
+import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261129_013843";
+import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261129_013843";
+import { getRealWorldEnv } from "./systems/environment.js?v=20261129_013843";
+import { audioEngine } from "./systems/audioEngine.js?v=20261129_013843";
+import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261129_013843";
+import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261129_013843";
 import {
   BOATS, FUEL_PRICE_PER_L, SHOP_ITEMS, PART_TIME_JOBS,
   getJobRankInfo, getActiveBoat, getBestBoatTier, getEquippedStats, applyBankInterest
-} from "./systems/economy.js?v=20261128_214151";
-import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261128_214151";
+} from "./systems/economy.js?v=20261129_013843";
+import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261129_013843";
 import {
-  BUSINESS_DEFS, FARM_EXPAND_PRICES, getPortLevel, isBusinessOpen, autoOmakaseStock, syncBusinessProgress, getFarmDurationMs, harvestFarmPlot, ensureDailyOrders, PRICE_STRATEGIES, BIZ_UPGRADES, ensureBizState, getItemFreshness, getFreshnessEffect, getBizMetrics, getUpgradeCost, upgradeBizFacility, refreshBizIce, stockSingleToBiz, serveGuestOrder
-} from "./systems/business.js?v=20261128_214151";
-import { startShopView, stopShopView } from "./systems/shopView.js?v=20261128_214151";
-import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261128_214151";
+  BUSINESS_DEFS, FARM_EXPAND_PRICES, getPortLevel, isBusinessOpen, autoOmakaseStock, syncBusinessProgress, getFarmDurationMs, harvestFarmPlot, ensureDailyOrders, PRICE_STRATEGIES, BIZ_UPGRADES, ensureBizState, getItemFreshness, getFreshnessEffect, getBizMetrics, getUpgradeCost, upgradeBizFacility, refreshBizIce, stockSingleToBiz, serveGuestOrder, swapAquariumFish, returnAquariumFishToCooler, releaseAquariumFish
+} from "./systems/business.js?v=20261129_013843";
+import { startShopView, stopShopView } from "./systems/shopView.js?v=20261129_013843";
+import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261129_013843";
 import {
   getTotalPearls, isMonthlyPassActive, isWeeklyPassActive, canClaimAnyPass, checkFreePearlMilestones, grantMonthlyPass, grantWeeklyPass, PEARL_PACKS, MONTHLY_PASS_DEF, WEEKLY_PASS_DEF
-} from "./systems/pearlShop.js?v=20261128_214151";
-import { loadGachaBanners } from "./systems/gacha.js?v=20261128_214151";
-import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261128_214151";
-import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261128_214151";
-import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261128_214151";
+} from "./systems/pearlShop.js?v=20261129_013843";
+import { loadGachaBanners } from "./systems/gacha.js?v=20261129_013843";
+import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261129_013843";
+import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261129_013843";
+import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261129_013843";
 import {
   loadSpeciesMaster, getAllSpecies, getSpeciesById, rollCatch, rollShellfish, rollNetHaul, getShellMethodForArea
-} from "./systems/fishingEngine.js?v=20261128_214151";
-import { FishingScene } from "./scenes/fishingScene.js?v=20261128_214151";
+} from "./systems/fishingEngine.js?v=20261129_013843";
+import { FishingScene } from "./scenes/fishingScene.js?v=20261129_013843";
 
 
 // ===== オンライン／オフライン履歴 ＆ 右上人数バッジ同期 ＆ 「合わせる」スタミナ消費 =====
@@ -1526,6 +1526,7 @@ function openOfficeModal() {
 
 // ===== 4業態店舗経営・養殖・依頼・船・ショップ・バイト・クーラー・銀行・図鑑 =====
 let activeBizSubTab = "floor"; // "floor" | "stock" | "manage"
+let aquariumSwapTargetIdx = null;
 
 function openBusinessModal() {
   const save = currentSave();
@@ -1552,10 +1553,11 @@ function openBusinessModal() {
     const statusBadge = st.owned ? `<span class="tag gold">所有店舗</span>` : `<span class="tag">賃貸中(残${remainH}h)</span>`;
     const totalPop = def.isAquarium ? st.stock.reduce((s, x) => s + (x.pop || 20), 0) : 0;
     const starTxt = `★${st.rating.toFixed(2)}${m.isFamous ? " 🌟名店" : ""}`;
+    if (!def.isAquarium || activeBizSubTab !== "stock" || aquariumSwapTargetIdx === null || !st.stock[aquariumSwapTargetIdx]) aquariumSwapTargetIdx = null;
     const subTabsHtml = `
       <div class="shop-tabs" style="margin:6px 0;">
         <button class="shop-tab ${activeBizSubTab === "floor" ? "active" : ""}" data-bsub="floor">🍽️ 店頭営業</button>
-        <button class="shop-tab ${activeBizSubTab === "stock" ? "active" : ""}" data-bsub="stock">🧊 仕込み/鮮度</button>
+        <button class="shop-tab ${activeBizSubTab === "stock" ? "active" : ""}" data-bsub="stock">${def.isAquarium ? "🐠 展示/入替" : "🧊 仕込み/鮮度"}</button>
         <button class="shop-tab ${activeBizSubTab === "manage" ? "active" : ""}" data-bsub="manage">📈 戦略/設備</button>
       </div>`;
 
@@ -1596,35 +1598,71 @@ function openBusinessModal() {
       const bizCoolerIndexed = save.cooler.map((c, idx) => ({ c, idx }));
       const bizCoolerFiltered = bizCoolerRankFilter === "all" ? bizCoolerIndexed : bizCoolerIndexed.filter((e) => e.c.rank === bizCoolerRankFilter);
       const bizRankBar = save.cooler.length ? buildRankFilterBarHtml("data-biz-rk", bizCoolerRankFilter, save.cooler) : "";
+      const isSwapMode = def.isAquarium && aquariumSwapTargetIdx !== null && !!st.stock[aquariumSwapTargetIdx];
+      const swapTargetFish = isSwapMode ? st.stock[aquariumSwapTargetIdx] : null;
+
+      const swapBanner = isSwapMode ? `
+        <div style="margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(250,204,21,0.16);border:1.5px solid #facc15;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="font-size:12px;">
+            🔄 <strong style="color:#fde68a;">${escapeHtml(swapTargetFish.name)}</strong>（人気${swapTargetFish.pop || 20}）と入れ替える魚をクーラーから選択！
+          </div>
+          <button type="button" class="btn-mini" id="aqua-swap-cancel">解除</button>
+        </div>` : "";
+
       const coolerRows = bizCoolerFiltered.length
-        ? bizCoolerFiltered.slice(0, 20).map(({ c, idx }) => `
-            <div class="list-row">
-              <div><strong class="rank-${c.rank}">[${c.rank}] ${escapeHtml(c.name)}</strong> <span class="muted">${c.weightKg}kg / ¥${(c.price || 0).toLocaleString()}</span></div>
-              <button class="btn-mini" data-biz-pick="${idx}">${def.isAquarium ? "展示" : "仕込む"}</button>
-            </div>`).join("")
+        ? bizCoolerFiltered.slice(0, 30).map(({ c, idx }) => {
+            const spInfo = getSpeciesById(c.id);
+            const popHint = def.isAquarium ? ` / 人気${spInfo?.aquariumPop || 25}` : "";
+            const actionBtn = isSwapMode
+              ? `<button type="button" class="btn-warn" data-aqua-swap-pick="${idx}" style="padding:4px 9px;font-size:11px;">🔄 これと入替</button>`
+              : `<button type="button" class="btn-mini" data-biz-pick="${idx}">${def.isAquarium ? "展示" : "仕込む"}</button>`;
+            return `
+              <div class="list-row">
+                <div><strong class="rank-${c.rank}">[${c.rank}] ${escapeHtml(c.name)}</strong> <span class="muted">${c.weightKg}kg${popHint} / ¥${(c.price || 0).toLocaleString()}</span></div>
+                ${actionBtn}
+              </div>`;
+          }).join("")
         : `<div class="muted">クーラーボックスは空です。海で釣ってこよう！</div>`;
-      const curStockRows = st.stock.slice(0, 10).map((x) => {
-        if (def.isAquarium) return `<div class="list-row"><span>🐠 ${escapeHtml(x.name)}</span><span class="tag">人気 ${x.pop}</span></div>`;
-        const fr = getItemFreshness(x, st.coolingLv, st.lastIceAt);
-        const fe = getFreshnessEffect(def.id, fr);
-        return `<div class="list-row"><span>${escapeHtml(x.name)} <span class="muted">(基準¥${(x.salePrice || 0).toLocaleString()})</span></span><span class="tag" style="color:${fe.color};">${fe.label} ${fr}%</span></div>`;
-      }).join("") || `<div class="muted">店頭在庫なし</div>`;
+
+      const curStockRows = def.isAquarium
+        ? (st.stock.map((x, sIdx) => {
+            const selected = isSwapMode && aquariumSwapTargetIdx === sIdx;
+            return `
+              <div class="list-row" style="${selected ? "background:rgba(250,204,21,0.14);border-radius:8px;padding:4px 6px;border:1px solid #facc15;" : ""}">
+                <div>
+                  <strong class="rank-${x.rank || "C"}">[${x.rank || "C"}] 🐠 ${escapeHtml(x.name)}</strong>
+                  <div class="muted" style="font-size:11px;">人気 ${x.pop || 20} ／ ${x.weightKg || "-"}kg</div>
+                </div>
+                <div class="btn-row" style="gap:4px;flex-wrap:nowrap;">
+                  <button type="button" class="${selected ? "btn-warn" : "btn-primary"}" data-aqua-swap-start="${sIdx}" style="padding:4px 7px;font-size:11px;">${selected ? "選択中" : "🔄 入替"}</button>
+                  <button type="button" class="btn-sub" data-aqua-return="${sIdx}" style="padding:4px 7px;font-size:11px;">🧊 戻す</button>
+                  <button type="button" class="btn-danger" data-aqua-release="${sIdx}" style="padding:4px 7px;font-size:11px;">🌊</button>
+                </div>
+              </div>`;
+          }).join("") || `<div class="muted">水槽はまだ空です。クーラーから魚を展示しよう！</div>`)
+        : (st.stock.slice(0, 15).map((x) => {
+            const fr = getItemFreshness(x, st.coolingLv, st.lastIceAt);
+            const fe = getFreshnessEffect(def.id, fr);
+            return `<div class="list-row"><span>${escapeHtml(x.name)} <span class="muted">(基準¥${(x.salePrice || 0).toLocaleString()})</span></span><span class="tag" style="color:${fe.color};">${fe.label} ${fr}%</span></div>`;
+          }).join("") || `<div class="muted">店頭在庫なし</div>`);
 
       subBody = `
         <div class="bank-box">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${def.isAquarium ? "🐠 水槽展示管理" : `🧊 鮮度＆仕込み管理（平均鮮度 ${m.avgFreshness}%）`}</strong>
+            <strong>${def.isAquarium ? `🐠 水槽展示＆入れ替え（合計人気 ${totalPop}）` : `🧊 鮮度＆仕込み管理（平均鮮度 ${m.avgFreshness}%）`}</strong>
             <span class="muted">${st.stock.length}/${m.stockCap}</span>
           </div>
           <div class="btn-row" style="margin:6px 0;">
-            <button class="btn-primary" id="biz-omakase" style="flex:1;">🍣 ${def.isAquarium ? "おまかせ展示" : "おまかせ仕込み"}</button>
+            <button class="btn-primary" id="biz-omakase" style="flex:1;">${def.isAquarium ? "🐠 おまかせ展示" : "🍣 おまかせ仕込み"}</button>
+            ${def.isAquarium && st.stock.length >= 2 ? `<button type="button" class="btn-sub" id="aqua-sort-pop">↕️ 人気順</button>` : ""}
             ${iceBtn}
           </div>
-          <div style="font-size:12px;font-weight:700;margin-top:6px;">📦 クーラーから選んで仕込む（計${save.cooler.length}点）</div>
+          ${swapBanner}
+          <div style="font-size:12px;font-weight:700;margin-top:6px;">${def.isAquarium ? `🐠 現在の展示魚（${st.stock.length}/${m.stockCap}）※「🔄 入替」で満杯でも交換OK` : "🏪 現在の店頭ストック"}</div>
+          <div style="max-height:${def.isAquarium ? "185px" : "115px"};overflow-y:auto;">${curStockRows}</div>
+          <div style="font-size:12px;font-weight:700;margin-top:8px;">📦 クーラーの魚（計${save.cooler.length}点）${isSwapMode ? "：入れ替える魚をタップ！" : ""}</div>
           ${bizRankBar}
-          <div style="max-height:145px;overflow-y:auto;">${coolerRows}</div>
-          <div style="font-size:12px;font-weight:700;margin-top:8px;">🏪 現在の店頭ストック</div>
-          <div style="max-height:110px;overflow-y:auto;">${curStockRows}</div>
+          <div style="max-height:155px;overflow-y:auto;">${coolerRows}</div>
         </div>`;
     } else {
       const stratBtns = !def.isAquarium ? `
@@ -1767,6 +1805,75 @@ function openBusinessModal() {
       };
     });
   }
+
+  // ===== 水族館：展示魚の入れ替え・返却・放流・人気順ソート =====
+  if (def.isAquarium && activeBizSubTab === "stock") {
+    const spMap = new Map(getAllSpecies().map((s) => [s.id, s]));
+    const { coolerCap } = getEquippedStats(save);
+    const refreshAfterAqua = (msg, ok = true) => {
+      if (msg && $("status-banner")) $("status-banner").textContent = msg;
+      if (ok) {
+        save.lastPlayedAt = Date.now();
+        persistSlots(slots, true);
+        updateHud();
+        audioEngine.playOk();
+      } else {
+        audioEngine.playFail();
+        if (msg) alert(msg);
+      }
+      openBusinessModal();
+    };
+
+    const cancelBtn = $("aqua-swap-cancel");
+    if (cancelBtn) {
+      cancelBtn.onclick = () => { aquariumSwapTargetIdx = null; openBusinessModal(); };
+    }
+    const sortBtn = $("aqua-sort-pop");
+    if (sortBtn) {
+      sortBtn.onclick = () => {
+        st.stock.sort((a, b) => (b.pop || 0) - (a.pop || 0));
+        aquariumSwapTargetIdx = null;
+        refreshAfterAqua("↕️ 水槽の魚を人気度順に並べ替えました！", true);
+      };
+    }
+    $("modal-body").querySelectorAll("[data-aqua-swap-start]").forEach((btn) => {
+      btn.onclick = () => {
+        const sIdx = Number(btn.dataset.aquaSwapStart);
+        aquariumSwapTargetIdx = (aquariumSwapTargetIdx === sIdx) ? null : sIdx;
+        audioEngine.playOk();
+        openBusinessModal();
+      };
+    });
+    $("modal-body").querySelectorAll("[data-aqua-swap-pick]").forEach((btn) => {
+      btn.onclick = () => {
+        if (aquariumSwapTargetIdx === null) return;
+        const cIdx = Number(btn.dataset.aquaSwapPick);
+        const res = swapAquariumFish(save, aquariumSwapTargetIdx, cIdx, spMap);
+        aquariumSwapTargetIdx = null;
+        refreshAfterAqua(res.msg, res.ok);
+      };
+    });
+    $("modal-body").querySelectorAll("[data-aqua-return]").forEach((btn) => {
+      btn.onclick = () => {
+        const sIdx = Number(btn.dataset.aquaReturn);
+        const res = returnAquariumFishToCooler(save, sIdx, coolerCap, spMap);
+        aquariumSwapTargetIdx = null;
+        refreshAfterAqua(res.msg, res.ok);
+      };
+    });
+    $("modal-body").querySelectorAll("[data-aqua-release]").forEach((btn) => {
+      btn.onclick = () => {
+        const sIdx = Number(btn.dataset.aquaRelease);
+        const target = st.stock[sIdx];
+        if (!target) return;
+        if (!confirm(`🌊 ${target.name}（人気${target.pop || 20}）を海へ放流しますか？\n※クーラーには戻りません`)) return;
+        const res = releaseAquariumFish(save, sIdx);
+        aquariumSwapTargetIdx = null;
+        refreshAfterAqua(res.msg, res.ok);
+      };
+    });
+  }
+
 }
 
 function openFarmModal() {

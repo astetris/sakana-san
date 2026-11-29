@@ -200,6 +200,7 @@ export function stockSingleToBiz(save, bizId, coolerIdx, speciesMap) {
     weightKg: item.weightKg,
     tags: item.tags || [],
     salePrice: def.isAquarium ? 0 : calcMenuSalePrice(def, item, sp),
+    origPrice: item.price || 0,
     pop: sp?.aquariumPop || 25,
     stockedAt: Date.now(),
     freshBonus: 0
@@ -253,6 +254,7 @@ export function autoOmakaseStock(save, bizId, speciesMap) {
       weightKg: item.weightKg,
       tags: item.tags || [],
       salePrice: def.isAquarium ? 0 : calcMenuSalePrice(def, item, sp),
+    origPrice: item.price || 0,
       pop: sp?.aquariumPop || 25,
       stockedAt: now,
       freshBonus: 0
@@ -520,4 +522,85 @@ export function ensureDailyOrders(save, allSpecies, dayKey) {
     });
   }
   return save.orders;
+}
+
+
+// ===== 水族館：展示魚の入れ替え・クーラー返却・放流 =====
+function calcAquariumReturnPrice(fish, speciesMap) {
+  if (typeof fish?.origPrice === "number" && fish.origPrice > 0) return Math.round(fish.origPrice);
+  const sp = speciesMap?.get(fish?.id);
+  const kg = Number(fish?.weightKg) || Number(sp?.minKg) || 0.5;
+  const perKg = Number(sp?.basePricePerKg) || 800;
+  return Math.max(150, Math.round(kg * perKg));
+}
+
+export function returnAquariumFishToCooler(save, stockIdx, coolerCap, speciesMap) {
+  const st = ensureBizState(save?.businesses?.aquarium);
+  if (!st || !isBusinessOpen(st)) return { ok: false, msg: "水族館が未開業です" };
+  const idx = Number(stockIdx);
+  if (!Number.isInteger(idx) || idx < 0 || idx >= st.stock.length) {
+    return { ok: false, msg: "対象の展示魚が見つかりません" };
+  }
+  if ((save.cooler?.length || 0) >= coolerCap) {
+    return { ok: false, msg: "🧊 クーラーボックスがいっぱいです！（「🔄 入替」か「🌊 放流」を使ってね）" };
+  }
+  const [removed] = st.stock.splice(idx, 1);
+  save.cooler.push({
+    id: removed.id,
+    name: removed.name,
+    rank: removed.rank || "C",
+    weightKg: removed.weightKg || 0.5,
+    tags: removed.tags || [],
+    price: calcAquariumReturnPrice(removed, speciesMap)
+  });
+  return { ok: true, msg: `🧊 ${removed.name} をクーラーへ戻しました` };
+}
+
+export function releaseAquariumFish(save, stockIdx) {
+  const st = ensureBizState(save?.businesses?.aquarium);
+  if (!st || !isBusinessOpen(st)) return { ok: false, msg: "水族館が未開業です" };
+  const idx = Number(stockIdx);
+  if (!Number.isInteger(idx) || idx < 0 || idx >= st.stock.length) {
+    return { ok: false, msg: "対象の展示魚が見つかりません" };
+  }
+  const [removed] = st.stock.splice(idx, 1);
+  return { ok: true, msg: `🌊 ${removed.name} を海へ放流しました` };
+}
+
+export function swapAquariumFish(save, stockIdx, coolerIdx, speciesMap) {
+  const st = ensureBizState(save?.businesses?.aquarium);
+  if (!st || !isBusinessOpen(st)) return { ok: false, msg: "水族館が未開業です" };
+  const sIdx = Number(stockIdx);
+  const cIdx = Number(coolerIdx);
+  if (!Number.isInteger(sIdx) || sIdx < 0 || sIdx >= st.stock.length) {
+    return { ok: false, msg: "入れ替え元の展示魚が見つかりません" };
+  }
+  if (!Number.isInteger(cIdx) || cIdx < 0 || cIdx >= (save.cooler?.length || 0)) {
+    return { ok: false, msg: "入れ替え先の魚がクーラーに見つかりません" };
+  }
+  const oldFish = st.stock[sIdx];
+  const newFish = save.cooler[cIdx];
+  const spNew = speciesMap?.get(newFish.id);
+
+  st.stock[sIdx] = {
+    id: newFish.id,
+    name: newFish.name,
+    rank: newFish.rank || "C",
+    weightKg: newFish.weightKg || 0.5,
+    tags: newFish.tags || [],
+    salePrice: 0,
+    origPrice: newFish.price || 0,
+    pop: spNew?.aquariumPop || 25,
+    stockedAt: Date.now(),
+    freshBonus: 0
+  };
+  save.cooler[cIdx] = {
+    id: oldFish.id,
+    name: oldFish.name,
+    rank: oldFish.rank || "C",
+    weightKg: oldFish.weightKg || 0.5,
+    tags: oldFish.tags || [],
+    price: calcAquariumReturnPrice(oldFish, speciesMap)
+  };
+  return { ok: true, msg: `🔄 ${oldFish.name} ⇄ ${newFish.name} を入れ替えました！` };
 }
