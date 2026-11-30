@@ -1,4 +1,4 @@
-import { audioEngine, BGM_TRACKS } from "./audioEngine.js?v=20261130_224843";
+import { audioEngine, BGM_TRACKS } from "./audioEngine.js?v=20261130_225746";
 
 const STORAGE_KEY = "sakana_settings_v1";
 

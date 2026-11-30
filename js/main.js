@@ -24,33 +24,33 @@ window.addEventListener("unhandledrejection", (ev) => {
   if (b && ev?.reason) b.textContent = "⚠️ 通信/処理エラー: " + (ev.reason?.message || ev.reason);
 });
 
-import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261130_224843";
-import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261130_224843";
-import { getRealWorldEnv } from "./systems/environment.js?v=20261130_224843";
-import { audioEngine } from "./systems/audioEngine.js?v=20261130_224843";
-import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261130_224843";
-import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261130_224843";
+import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261130_225746";
+import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261130_225746";
+import { getRealWorldEnv } from "./systems/environment.js?v=20261130_225746";
+import { audioEngine } from "./systems/audioEngine.js?v=20261130_225746";
+import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261130_225746";
+import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261130_225746";
 import {
   BOATS, FUEL_PRICE_PER_L, SHOP_ITEMS, PART_TIME_JOBS,
   getJobRankInfo, getActiveBoat, getBestBoatTier, getEquippedStats, applyBankInterest
-} from "./systems/economy.js?v=20261130_224843";
-import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261130_224843";
+} from "./systems/economy.js?v=20261130_225746";
+import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261130_225746";
 import {
   BUSINESS_DEFS, FARM_EXPAND_PRICES, getPortLevel, isBusinessOpen, autoOmakaseStock, syncBusinessProgress, getFarmDurationMs, harvestFarmPlot, ensureDailyOrders, PRICE_STRATEGIES, BIZ_UPGRADES, ensureBizState, getItemFreshness, getFreshnessEffect, getBizMetrics, getUpgradeCost, upgradeBizFacility, refreshBizIce, stockSingleToBiz, serveGuestOrder, swapAquariumFish, returnAquariumFishToCooler, releaseAquariumFish
-} from "./systems/business.js?v=20261130_224843";
-import { startShopView, stopShopView } from "./systems/shopView.js?v=20261130_224843";
-import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261130_224843";
+} from "./systems/business.js?v=20261130_225746";
+import { startShopView, stopShopView } from "./systems/shopView.js?v=20261130_225746";
+import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261130_225746";
 import {
   getTotalPearls, isMonthlyPassActive, isWeeklyPassActive, canClaimAnyPass, checkFreePearlMilestones, grantMonthlyPass, grantWeeklyPass, PEARL_PACKS, MONTHLY_PASS_DEF, WEEKLY_PASS_DEF
-} from "./systems/pearlShop.js?v=20261130_224843";
-import { loadGachaBanners } from "./systems/gacha.js?v=20261130_224843";
-import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261130_224843";
-import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261130_224843";
-import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261130_224843";
+} from "./systems/pearlShop.js?v=20261130_225746";
+import { loadGachaBanners } from "./systems/gacha.js?v=20261130_225746";
+import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261130_225746";
+import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261130_225746";
+import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261130_225746";
 import {
   loadSpeciesMaster, getAllSpecies, getSpeciesById, rollCatch, rollShellfish, rollNetHaul, getShellMethodForArea
-} from "./systems/fishingEngine.js?v=20261130_224843";
-import { FishingScene } from "./scenes/fishingScene.js?v=20261130_224843";
+} from "./systems/fishingEngine.js?v=20261130_225746";
+import { FishingScene } from "./scenes/fishingScene.js?v=20261130_225746";
 
 
 // ===== オンライン／オフライン履歴 ＆ 右上人数バッジ同期 ＆ 「合わせる」スタミナ消費 =====
@@ -73,8 +73,53 @@ function saveSeenPlayersHistory(list) {
   } catch (_) {}
 }
 
-function recordSeenPlayers(_entries = []) {
-  // ゲストのログイン履歴は今後は導入しないため何もしない
+function recordSeenPlayers(entries = []) {
+  const list = Array.isArray(entries) ? entries : [entries];
+  if (!list.length) return;
+  const now = Date.now();
+  const existing = loadSeenPlayersHistory();
+  const byKey = new Map();
+
+  const makeKey = (name, uid) => {
+    const cleanUid = String(uid || "").trim();
+    if (cleanUid) return `uid:${cleanUid}`;
+    return `name:${String(name || "").trim().toLowerCase()}`;
+  };
+
+  existing.forEach((item, idx) => {
+    if (!item || typeof item !== "object") return;
+    const disp = formatRosterDisplayName(item.name || "");
+    if (!disp || isForbiddenRosterName(disp)) return;
+    const k = makeKey(disp, item.uid) || `idx:${idx}`;
+    byKey.set(k, {
+      uid: item.uid || "",
+      name: disp,
+      area: item.area || "港・堤防",
+      status: item.status || "プレイ中",
+      lastSeenAt: Number(item.lastSeenAt || item.ts || now)
+    });
+  });
+
+  for (const rawEntry of list) {
+    if (!rawEntry || typeof rawEntry !== "object") continue;
+    const disp = formatRosterDisplayName(rawEntry.name || "");
+    if (!disp || isForbiddenRosterName(disp)) continue;
+    const k = makeKey(disp, rawEntry.uid);
+    const prev = byKey.get(k);
+    const tsVal = Number(rawEntry.lastSeenAt || rawEntry.ts || now) || now;
+    byKey.set(k, {
+      uid: rawEntry.uid || prev?.uid || "",
+      name: disp,
+      area: rawEntry.area || prev?.area || "港・堤防",
+      status: rawEntry.status || prev?.status || "プレイ中",
+      lastSeenAt: Math.max(prev?.lastSeenAt || 0, tsVal)
+    });
+  }
+
+  const merged = Array.from(byKey.values())
+    .sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0))
+    .slice(0, 100);
+  saveSeenPlayersHistory(merged);
 }
 
 function syncTopRightOnlineBadge(activeOnlineCount) {
@@ -518,6 +563,12 @@ function startSlot(idx) {
 function broadcastPresence() {
   const save = currentSave();
   if (!save || !scene3d || activeSlotIndex < 0) return;
+  recordSeenPlayers([{
+    name: save.name,
+    area: (scene3d && typeof getAreaAt === "function") ? (getAreaAt(scene3d.pos.x, scene3d.pos.y)?.name || "港・堤防") : "港・堤防",
+    status: activeModalType === "lounge_rest" ? "resting" : phase,
+    lastSeenAt: Date.now()
+  }]);
   updateWorldPresence({
     name: save.name,
     title: save.profile?.title || "見習い漁師",
@@ -3654,166 +3705,124 @@ function purgeDirtyRosterHistory() {
 }
 
 function openOnlineRosterModal() {
-  const save = currentSave();
-  const myUid = typeof getCurrentUid === "function" ? (getCurrentUid() || "local_me") : "local_me";
   const now = Date.now();
-
-  const isTimeWordEntry = (raw) => {
-    const s = String(raw || "").trim();
-    return /^(分前|時間前|秒前|日前)$/.test(s) || s === "分前" || s === "時間前";
-  };
-
-  const normalizeEntryName = (raw) => {
-    const s = String(raw || "").trim();
-    if (!s || s.includes("一緒に釣り中") || /^ゲスト/i.test(s) || /^guest/i.test(s) || /^anonymous/i.test(s) || /^漁師\([0-9a-zA-Z_-]+\)$/.test(s)) {
-      return "ゲスト";
-    }
-    return s;
-  };
-
-  const myName = normalizeEntryName(save?.name || "アステ");
-
-  // 1. 過去の履歴（sakana_seen_players_history_v1 / v2）を読み込み、「時間前」「分前」は削除し、「一緒に釣り中」は「ゲスト」へ変換
-  const loadedHist = [];
-  for (const key of ["sakana_seen_players_history_v2", "sakana_seen_players_history_v1"]) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (!raw) continue;
-      const arr = JSON.parse(raw);
-      if (!Array.isArray(arr)) continue;
-      for (const item of arr) {
-        if (!item) continue;
-        const origName = String(item.name || "").trim();
-        if (isTimeWordEntry(origName)) continue; // 「時間前」「分前」を削除
-        const fixedName = normalizeEntryName(origName);
-        if (isTimeWordEntry(fixedName)) continue;
-        loadedHist.push({
-          uid: String(item.uid || ("hist_" + fixedName)),
-          name: fixedName,
-          area: item.area || "港町",
-          status: item.status || "オフライン",
-          lastSeenAt: Number(item.lastSeenAt || 0) || null
-        });
-      }
-    } catch (_) {}
+  const save = typeof currentSave === "function" ? currentSave() : null;
+  if (save && save.name) {
+    recordSeenPlayers([{
+      name: save.name,
+      area: (typeof scene3d !== "undefined" && scene3d && typeof getAreaAt === "function")
+        ? (getAreaAt(scene3d.pos.x, scene3d.pos.y)?.name || "港・堤防")
+        : "港・堤防",
+      status: "プレイ中",
+      lastSeenAt: now
+    }]);
+  }
+  if (typeof remotePlayersCache === "object" && remotePlayersCache) {
+    const liveEntries = Object.entries(remotePlayersCache).map(([uid, p]) => {
+      const areaName = (typeof getAreaAt === "function" && typeof p?.x === "number" && typeof p?.z === "number")
+        ? getAreaAt(p.x, p.z)?.name
+        : "";
+      return {
+        uid,
+        name: p?.name,
+        area: areaName || p?.area || "港・堤防",
+        status: p?.status || (p?.isBoating ? "乗船中" : "プレイ中"),
+        lastSeenAt: Number(p?.ts) || now
+      };
+    });
+    if (liveEntries.length) recordSeenPlayers(liveEntries);
   }
 
-  const candidates = [];
-  for (const h of loadedHist) {
-    const ts = Number(h.lastSeenAt || 0);
-    const isOnline = (String(h.uid) === String(myUid)) || (ts > 0 && (now - ts) <= ONLINE_ACTIVE_MS && h.status !== "オフライン");
-    candidates.push({
-      uid: h.uid,
-      name: h.name,
-      area: h.area,
-      status: isOnline ? (h.status || "オンライン") : "オフライン",
-      online: isOnline,
-      lastSeenAt: ts > 0 ? ts : null
+  const historyList = loadSeenPlayersHistory();
+  const liveMap = new Map();
+  if (save && save.name && !isForbiddenRosterName(formatRosterDisplayName(save.name))) {
+    const myDisp = formatRosterDisplayName(save.name);
+    liveMap.set(myDisp.toLowerCase(), {
+      name: myDisp,
+      area: (typeof scene3d !== "undefined" && scene3d && typeof getAreaAt === "function")
+        ? (getAreaAt(scene3d.pos.x, scene3d.pos.y)?.name || "港・堤防")
+        : "港・堤防",
+      status: "プレイ中",
+      online: true,
+      lastSeenAt: now
     });
   }
-
-  // 2. 現在のワールド同期（remotePlayersCache）
-  if (typeof remotePlayersCache !== "undefined" && remotePlayersCache && typeof remotePlayersCache === "object") {
-    for (const [uid, info] of Object.entries(remotePlayersCache)) {
-      if (!info) continue;
-      const origName = String(info.name || info.playerName || "").trim();
-      if (isTimeWordEntry(origName)) continue;
-      const fixedName = normalizeEntryName(origName);
-      const ts = Number(info.updatedAt || info.lastSeen || info.ts || 0);
-      const isOnline = ts > 0 && (now - ts) <= ONLINE_ACTIVE_MS;
-      candidates.push({
-        uid: String(uid),
-        name: fixedName,
-        area: info.areaName || info.area || "港周辺",
-        status: isOnline ? (info.isBoating ? "乗船中" : (info.isFishing ? "釣り中" : "探索中")) : "オフライン",
-        online: isOnline,
-        lastSeenAt: ts > 0 ? ts : now
+  if (typeof remotePlayersCache === "object" && remotePlayersCache) {
+    for (const [, p] of Object.entries(remotePlayersCache)) {
+      const disp = formatRosterDisplayName(p?.name || "");
+      if (!disp || isForbiddenRosterName(disp)) continue;
+      const isFresh = (now - Number(p?.ts || 0)) <= ONLINE_ACTIVE_MS;
+      const areaName = (typeof getAreaAt === "function" && typeof p?.x === "number" && typeof p?.z === "number")
+        ? getAreaAt(p.x, p.z)?.name
+        : "";
+      liveMap.set(disp.toLowerCase(), {
+        name: disp,
+        area: areaName || p?.area || "港・堤防",
+        status: p?.status || (p?.isBoating ? "乗船中" : "プレイ中"),
+        online: isFresh,
+        lastSeenAt: Number(p?.ts) || now
       });
     }
   }
 
-  // 3. 自分自身
-  candidates.push({
-    uid: String(myUid),
-    name: myName,
-    area: (typeof currentArea !== "undefined" && currentArea?.name) ? currentArea.name : "港・堤防",
-    status: (typeof phase !== "undefined" && phase !== "idle") ? "釣り中" : "プレイ中",
-    online: true,
-    lastSeenAt: now
+  const combinedMap = new Map();
+  for (const item of historyList) {
+    const disp = formatRosterDisplayName(item?.name || "");
+    if (!disp || isForbiddenRosterName(disp)) continue;
+    const k = disp.toLowerCase();
+    const live = liveMap.get(k);
+    combinedMap.set(k, {
+      name: disp,
+      area: live?.area || item.area || "港・堤防",
+      status: live?.online ? (live.status || "プレイ中") : "オフライン",
+      online: Boolean(live?.online),
+      lastSeenAt: Math.max(Number(item.lastSeenAt || 0), Number(live?.lastSeenAt || 0))
+    });
+  }
+  for (const [k, live] of liveMap.entries()) {
+    if (!combinedMap.has(k)) {
+      combinedMap.set(k, live);
+    }
+  }
+
+  const rows = Array.from(combinedMap.values()).sort((a, b) => {
+    if (a.online !== b.online) return a.online ? -1 : 1;
+    return (b.lastSeenAt || 0) - (a.lastSeenAt || 0);
   });
 
-  // 4. 同じ名前を1人に統合
-  const byName = new Map();
-  for (const c of candidates) {
-    if (isTimeWordEntry(c.name)) continue;
-    const key = normalizeEntryName(c.name);
-    const prev = byName.get(key);
-    if (!prev) {
-      byName.set(key, { ...c, name: key });
-    } else {
-      const mergedOnline = Boolean(prev.online || c.online);
-      const prevTs = Number(prev.lastSeenAt || 0);
-      const curTs = Number(c.lastSeenAt || 0);
-      const bestTs = Math.max(prevTs, curTs) || null;
-      const pickCur = (!prev.online && c.online) || (curTs > prevTs);
-      byName.set(key, {
-        uid: pickCur ? c.uid : prev.uid,
-        name: key,
-        area: pickCur ? c.area : prev.area,
-        status: mergedOnline ? (pickCur ? c.status : prev.status) : "オフライン",
-        online: mergedOnline,
-        lastSeenAt: bestTs
-      });
-    }
-  }
+  const onlineCnt = rows.filter((r) => r.online).length;
+  const offlineCnt = rows.length - onlineCnt;
 
-  // クリーンな履歴を保存し直す
-  const cleanSaveList = [...byName.values()]
-    .filter((p) => p.uid !== String(myUid) && !isTimeWordEntry(p.name))
-    .map((p) => ({
-      uid: p.uid,
-      name: p.name,
-      area: p.area,
-      status: p.online ? p.status : "オフライン",
-      lastSeenAt: Number(p.lastSeenAt || 0) || null
-    }));
-const list = [...byName.values()].sort((a, b) => Number(b.online) - Number(a.online) || (Number(b.lastSeenAt || 0) - Number(a.lastSeenAt || 0)));
-  const onlineCnt = list.filter((p) => p.online).length;
-  const offlineCnt = list.length - onlineCnt;
-  if (typeof syncTopRightOnlineBadge === "function") syncTopRightOnlineBadge(onlineCnt);
-
-  const fmtTimeLabel = (p) => {
-    if (p.online) return "たった今アクティブ";
-    const ts = Number(p.lastSeenAt || 0);
+  const fmtTime = (entry) => {
+    if (entry.online) return "たった今アクティブ";
+    const ts = Number(entry.lastSeenAt || 0);
     if (!ts) return "オフライン";
+    const diffSec = Math.max(1, Math.floor((now - ts) / 1000));
+    if (diffSec < 60) return `${diffSec}秒前`;
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}分前`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr}時間前`;
     const d = new Date(ts);
-    const hh = String(d.getHours()).padStart(2, "0");
-    const mm = String(d.getMinutes()).padStart(2, "0");
-    const diffSec = Math.max(0, Math.floor((now - ts) / 1000));
-    if (diffSec < 60) return `${diffSec}秒前（${hh}:${mm}）`;
-    const min = Math.floor(diffSec / 60);
-    if (min < 60) return `${min}分前（${hh}:${mm}）`;
-    const hr = Math.floor(min / 60);
-    if (hr < 24) return `${hr}時間前（${hh}:${mm}）`;
-    const day = Math.floor(hr / 24);
-    return `${day}日前（${hh}:${mm}）`;
+    const diffDay = Math.floor(diffHr / 24);
+    return `${diffDay}日前 (${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")})`;
   };
 
-  const rowsHtml = list.map((p) => {
-    const disp = normalizeEntryName(p.name);
-    const badge = p.online
-      ? `<span style="display:inline-flex;align-items:center;gap:5px;color:#4ade80;font-weight:700;"><span style="width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;"></span>オンライン</span>`
-      : `<span style="display:inline-flex;align-items:center;gap:5px;color:#94a3b8;font-weight:700;"><span style="width:9px;height:9px;border-radius:50%;background:#64748b;display:inline-block;"></span>オフライン</span>`;
-    return `
-      <div class="list-row" style="opacity:${p.online ? "1" : "0.78"};">
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;">${badge} <strong>${escapeHtml(disp)}</strong></div>
-          <div class="muted" style="font-size:11px;">📍 ${escapeHtml(p.area)} / ${escapeHtml(p.status)}</div>
-        </div>
-        <div class="muted" style="font-size:11px;text-align:right;">${fmtTimeLabel(p)}</div>
-      </div>
-    `;
-  }).join("");
+  const rowsHtml = rows.length
+    ? rows.map((p) => {
+        const dot = p.online ? "🟢" : "⚫";
+        const stateTxt = p.online ? `オンライン ${escapeHtml(p.name)}` : `オフライン ${escapeHtml(p.name)}`;
+        return `
+          <div class="list-row">
+            <div>
+              <strong>${dot} ${stateTxt}</strong>
+              <div class="muted" style="font-size:11px;">📍 ${escapeHtml(p.area)} / ${escapeHtml(p.status)}</div>
+            </div>
+            <div class="muted" style="font-size:11px;text-align:right;">${fmtTime(p)}</div>
+          </div>
+        `;
+      }).join("")
+    : `<div class="muted">まだ記録されたプレイヤーがいません。</div>`;
 
   openModal(
     `👥 プレイヤー一覧（🟢 ${onlineCnt}人 / ⚫ ${offlineCnt}人）`,
