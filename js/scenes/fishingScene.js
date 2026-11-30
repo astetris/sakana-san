@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { clampWorldPosition, WORLD_LAYOUT } from "../systems/worldMap.js?v=20261129_013843";
-import { audioEngine } from "../systems/audioEngine.js?v=20261129_013843";
+import { clampWorldPosition, WORLD_LAYOUT } from "../systems/worldMap.js?v=20261130_224843";
+import { audioEngine } from "../systems/audioEngine.js?v=20261130_224843";
 
 // ===== リアル海面シェーダー（日替わり波高・6層セット波・岸壁衝突白波・桟橋/防波堤泡・ウキ波紋） =====
 const OCEAN_VERTEX_SHADER = `
@@ -615,6 +615,25 @@ function createNameSprite(text) {
 }
 
 // リアル漁船モデル（大漁旗＆集魚灯オプション付き）
+function createWedgeBowGeometry(width, height, length) {
+  const halfW = width * 0.5;
+  const shape = new THREE.Shape();
+  shape.moveTo(-halfW, 0);
+  shape.lineTo(halfW, 0);
+  shape.lineTo(0, length);
+  shape.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: height,
+    bevelEnabled: false,
+    curveSegments: 1
+  });
+  // shape の (x, y) を (x, z) に寝かせ、y を高さ、+y(length) を -Z（船首前方）へ向ける
+  geo.rotateX(-Math.PI / 2);
+  return geo;
+}
+
+// リアル漁船モデル（大漁旗＆集魚灯オプション付き）
 function buildRealisticBoatModel(accentColor = 0x1d4ed8, hasCabin = true, flagTex = null) {
   const g = new THREE.Group();
   const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.42, metalness: 0.1 });
@@ -630,17 +649,12 @@ function buildRealisticBoatModel(accentColor = 0x1d4ed8, hasCabin = true, flagTe
   const deck = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.12, 5.0), deckMat);
   deck.position.set(0, 0.62, 1.4);
 
-  const bow = new THREE.Mesh(new THREE.ConeGeometry(1.5, 2.8, 4), whiteMat);
-  bow.rotation.x = -Math.PI / 2;
-  bow.rotation.y = Math.PI / 4;
-  bow.scale.set(1.22, 1.0, 0.58);
-  bow.position.set(0, 0.38, -2.55);
+  // ねじれのないクサビ形船首（船体前縁 z = -1.3 から前方 -Z へ真っ直ぐ尖らせる）
+  const bow = new THREE.Mesh(createWedgeBowGeometry(2.7, 0.75, 2.35), whiteMat);
+  bow.position.set(0, -0.155, -1.3);
 
-  const bowAccent = new THREE.Mesh(new THREE.ConeGeometry(1.12, 2.0, 4), accentMat);
-  bowAccent.rotation.x = -Math.PI / 2;
-  bowAccent.rotation.y = Math.PI / 4;
-  bowAccent.scale.set(1.18, 1.0, 0.32);
-  bowAccent.position.set(0, 0.58, -2.3);
+  const bowAccent = new THREE.Mesh(createWedgeBowGeometry(2.82, 0.22, 2.38), accentMat);
+  bowAccent.position.set(0, 0.37, -1.3);
 
   const railL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 5.2), whiteMat);
   railL.position.set(-1.3, 0.8, 1.4);
