@@ -24,33 +24,33 @@ window.addEventListener("unhandledrejection", (ev) => {
   if (b && ev?.reason) b.textContent = "⚠️ 通信/処理エラー: " + (ev.reason?.message || ev.reason);
 });
 
-import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261130_230435";
-import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261130_230435";
-import { getRealWorldEnv } from "./systems/environment.js?v=20261130_230435";
-import { audioEngine } from "./systems/audioEngine.js?v=20261130_230435";
-import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261130_230435";
-import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261130_230435";
+import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261130_231254";
+import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261130_231254";
+import { getRealWorldEnv } from "./systems/environment.js?v=20261130_231254";
+import { audioEngine } from "./systems/audioEngine.js?v=20261130_231254";
+import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261130_231254";
+import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261130_231254";
 import {
   BOATS, FUEL_PRICE_PER_L, SHOP_ITEMS, PART_TIME_JOBS,
   getJobRankInfo, getActiveBoat, getBestBoatTier, getEquippedStats, applyBankInterest
-} from "./systems/economy.js?v=20261130_230435";
-import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261130_230435";
+} from "./systems/economy.js?v=20261130_231254";
+import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261130_231254";
 import {
   BUSINESS_DEFS, FARM_EXPAND_PRICES, getPortLevel, isBusinessOpen, autoOmakaseStock, syncBusinessProgress, getFarmDurationMs, harvestFarmPlot, ensureDailyOrders, PRICE_STRATEGIES, BIZ_UPGRADES, ensureBizState, getItemFreshness, getFreshnessEffect, getBizMetrics, getUpgradeCost, upgradeBizFacility, refreshBizIce, stockSingleToBiz, serveGuestOrder, swapAquariumFish, returnAquariumFishToCooler, releaseAquariumFish
-} from "./systems/business.js?v=20261130_230435";
-import { startShopView, stopShopView } from "./systems/shopView.js?v=20261130_230435";
-import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261130_230435";
+} from "./systems/business.js?v=20261130_231254";
+import { startShopView, stopShopView } from "./systems/shopView.js?v=20261130_231254";
+import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261130_231254";
 import {
   getTotalPearls, isMonthlyPassActive, isWeeklyPassActive, canClaimAnyPass, checkFreePearlMilestones, grantMonthlyPass, grantWeeklyPass, PEARL_PACKS, MONTHLY_PASS_DEF, WEEKLY_PASS_DEF
-} from "./systems/pearlShop.js?v=20261130_230435";
-import { loadGachaBanners } from "./systems/gacha.js?v=20261130_230435";
-import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261130_230435";
-import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261130_230435";
-import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261130_230435";
+} from "./systems/pearlShop.js?v=20261130_231254";
+import { loadGachaBanners } from "./systems/gacha.js?v=20261130_231254";
+import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261130_231254";
+import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261130_231254";
+import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261130_231254";
 import {
   loadSpeciesMaster, getAllSpecies, getSpeciesById, rollCatch, rollShellfish, rollNetHaul, getShellMethodForArea
-} from "./systems/fishingEngine.js?v=20261130_230435";
-import { FishingScene } from "./scenes/fishingScene.js?v=20261130_230435";
+} from "./systems/fishingEngine.js?v=20261130_231254";
+import { FishingScene } from "./scenes/fishingScene.js?v=20261130_231254";
 
 
 // ===== オンライン／オフライン履歴 ＆ 右上人数バッジ同期 ＆ 「合わせる」スタミナ消費 =====
@@ -3716,16 +3716,19 @@ function purgeDirtyRosterHistory() {
 async function openOnlineRosterModal() {
   const now = Date.now();
   const save = typeof currentSave === "function" ? currentSave() : null;
-  if (save && save.name) {
+  const activeSaveName = (save && save.name) ? String(save.name).trim() : "";
+
+  if (activeSaveName) {
     recordSeenPlayers([{
-      name: save.name,
+      name: activeSaveName,
       area: (typeof scene3d !== "undefined" && scene3d && typeof getAreaAt === "function")
         ? (getAreaAt(scene3d.pos.x, scene3d.pos.y)?.name || "港・堤防")
         : "港・堤防",
-      status: "プレイ中",
+      status: (typeof activeSlotIndex !== "undefined" && activeSlotIndex >= 0) ? "プレイ中" : "ロビー待機中",
       lastSeenAt: now
     }]);
   }
+
   if (typeof remotePlayersCache === "object" && remotePlayersCache) {
     const liveEntries = Object.entries(remotePlayersCache).map(([uid, p]) => {
       const areaName = (typeof getAreaAt === "function" && typeof p?.x === "number" && typeof p?.z === "number")
@@ -3767,31 +3770,41 @@ async function openOnlineRosterModal() {
 
   const historyList = loadSeenPlayersHistory();
   const liveMap = new Map();
-  if (save && save.name && !isForbiddenRosterName(formatRosterDisplayName(save.name))) {
-    const myDisp = formatRosterDisplayName(save.name);
-    liveMap.set(myDisp.toLowerCase(), {
+  const myDisp = activeSaveName ? formatRosterDisplayName(activeSaveName) : "";
+  const isOfflineMode =
+    (typeof $ === "function" && ($("conn-status")?.textContent || "").includes("オフラインモード")) ||
+    (typeof navigator !== "undefined" && navigator.onLine === false);
+
+  if (myDisp && !isForbiddenRosterName(myDisp)) {
+    const myKey = myDisp.toLowerCase();
+    liveMap.set(myKey, {
       name: myDisp,
       area: (typeof scene3d !== "undefined" && scene3d && typeof getAreaAt === "function")
         ? (getAreaAt(scene3d.pos.x, scene3d.pos.y)?.name || "港・堤防")
         : "港・堤防",
-      status: "プレイ中",
-      online: true,
+      status: (typeof activeSlotIndex !== "undefined" && activeSlotIndex >= 0) ? "プレイ中" : "ロビー待機中",
+      online: !isOfflineMode,
+      isSelf: true,
       lastSeenAt: now
     });
   }
+
   if (typeof remotePlayersCache === "object" && remotePlayersCache) {
     for (const [, p] of Object.entries(remotePlayersCache)) {
       const disp = formatRosterDisplayName(p?.name || "");
       if (!disp || isForbiddenRosterName(disp)) continue;
+      const k = disp.toLowerCase();
+      if (liveMap.get(k)?.isSelf) continue;
       const isFresh = (now - Number(p?.ts || 0)) <= ONLINE_ACTIVE_MS;
       const areaName = (typeof getAreaAt === "function" && typeof p?.x === "number" && typeof p?.z === "number")
         ? getAreaAt(p.x, p.z)?.name
         : "";
-      liveMap.set(disp.toLowerCase(), {
+      liveMap.set(k, {
         name: disp,
         area: areaName || p?.area || "港・堤防",
         status: p?.status || (p?.isBoating ? "乗船中" : "プレイ中"),
         online: isFresh,
+        isSelf: false,
         lastSeenAt: Number(p?.ts) || now
       });
     }
@@ -3803,6 +3816,16 @@ async function openOnlineRosterModal() {
     if (!disp || isForbiddenRosterName(disp)) continue;
     const k = disp.toLowerCase();
     const live = liveMap.get(k);
+    if (live?.isSelf) {
+      combinedMap.set(k, {
+        name: disp,
+        area: live.area || item.area || "港・堤防",
+        status: live.online ? (live.status || "プレイ中") : "オフライン",
+        online: live.online,
+        lastSeenAt: now
+      });
+      continue;
+    }
     combinedMap.set(k, {
       name: disp,
       area: live?.area || item.area || "港・堤防",
@@ -3813,7 +3836,13 @@ async function openOnlineRosterModal() {
   }
   for (const [k, live] of liveMap.entries()) {
     if (!combinedMap.has(k)) {
-      combinedMap.set(k, live);
+      combinedMap.set(k, {
+        name: live.name,
+        area: live.area,
+        status: live.online ? live.status : "オフライン",
+        online: live.online,
+        lastSeenAt: live.lastSeenAt
+      });
     }
   }
 
