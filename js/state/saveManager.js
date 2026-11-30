@@ -1,5 +1,5 @@
-import { saveCloudSlots, loadCloudSlots, getJstDateKey } from "../config/firebase.js?v=20261130_231254";
-import { applyBankInterest, getActiveBoat } from "../systems/economy.js?v=20261130_231254";
+import { saveCloudSlots, loadCloudSlots, getJstDateKey } from "../config/firebase.js?v=20261130_231907";
+import { applyBankInterest, getActiveBoat } from "../systems/economy.js?v=20261130_231907";
 
 const STORAGE_KEY = "sakana_san_slots_v1";
 export const MAX_SLOTS = 5;
