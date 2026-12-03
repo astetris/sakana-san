@@ -309,7 +309,7 @@ export async function sendBankTransfer(toUid, payload = {}) {
     });
     return { ok: true, id: newRef.key };
   } catch (e) {
-    console.warn("銀行送金エラー:", e);
+    console.warn("銀行送金エラー:", e, { ready, currentUid, toUid, amount });
     const errCode = e?.code || e?.message || "";
     return {
       ok: false,
