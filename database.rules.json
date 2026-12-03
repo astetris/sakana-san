@@ -1,10 +1,64 @@
 {
   "rules": {
+    "online": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "world_players": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "world_feed": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "profiles": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "chat": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "friends": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "friend_requests": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
     "bank_transfers": {
       "$recipientUid": {
-        ".read": true,
-        ".write": true
+        ".read": "auth != null && auth.uid == $recipientUid",
+        ".write": "auth != null"
       }
+    },
+    "redeem_codes": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "coupons": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "pending_purchases": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$sessionId": {
+          ".write": "auth != null && auth.uid == $uid && !newData.exists()"
+        }
+      }
+    },
+    "processed_sessions": {
+      ".read": false,
+      ".write": false
     }
   }
 }
