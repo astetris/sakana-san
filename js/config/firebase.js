@@ -310,7 +310,11 @@ export async function sendBankTransfer(toUid, payload = {}) {
     return { ok: true, id: newRef.key };
   } catch (e) {
     console.warn("銀行送金エラー:", e);
-    return { ok: false, msg: "送金に失敗しました（RTDBルールに bank_transfers があるか確認してください）" };
+    const errCode = e?.code || e?.message || "";
+    return {
+      ok: false,
+      msg: `送金に失敗しました（RTDBルールに bank_transfers があるか確認してください${errCode ? ` / ${errCode}` : ""}）`
+    };
   }
 }
 

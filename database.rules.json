@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "bank_transfers": {
+      "$recipientUid": {
+        ".read": "auth != null && auth.uid === $recipientUid",
+        ".write": "auth != null",
+        "$transferId": {
+          ".validate": "newData.hasChildren(['fromUid', 'amount', 'ts']) && newData.child('fromUid').val() === auth.uid && newData.child('amount').isNumber() && newData.child('amount').val() >= 1000 && newData.child('ts').isNumber()"
+        }
+      }
+    }
+  }
+}
