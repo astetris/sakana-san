@@ -24,33 +24,33 @@ window.addEventListener("unhandledrejection", (ev) => {
   if (b && ev?.reason) b.textContent = "⚠️ 通信/処理エラー: " + (ev.reason?.message || ev.reason);
 });
 
-import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261203_000718";
-import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261203_000718";
-import { getRealWorldEnv } from "./systems/environment.js?v=20261203_000718";
-import { audioEngine } from "./systems/audioEngine.js?v=20261203_000718";
-import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261203_000718";
-import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261203_000718";
+import { ensureStockMarketRunning, openFishStockExchange } from "./systems/fishStock.js?v=20261203_001206";
+import { initFirebase, getCurrentUid, getJstDateKey, RANKING_BOARDS, subscribePendingPurchases, clearPendingPurchase, getAuthAccountSummary, linkOrSignInGoogle, linkOrSignInEmail, fetchDailyRanking, submitDailyBoard, updateWorldPresence, clearWorldPresence, subscribeWorldPlayers, pushWorldFeed, subscribeWorldFeed, publishMyProfile, fetchPublicProfile, sendChatMessage, subscribeChatRoom, sendFriendRequest, acceptFriendRequest, rejectFriendRequest, removeFriend, subscribeFriends, subscribeFriendRequests, sendBankTransfer, subscribeBankTransfers, claimBankTransfer, consumeRedeemCode, claimPlayerName } from "./config/firebase.js?v=20261203_001206";
+import { getRealWorldEnv } from "./systems/environment.js?v=20261203_001206";
+import { audioEngine } from "./systems/audioEngine.js?v=20261203_001206";
+import { loadSettings, applySettings, openSettingsModal } from "./systems/settingsManager.js?v=20261203_001206";
+import { getAreaAt, isNearPier, drawMinimap, PIER_DOCK_POS, canCastFrom, canHarvestShellAt } from "./systems/worldMap.js?v=20261203_001206";
 import {
   BOATS, FUEL_PRICE_PER_L, SHOP_ITEMS, PART_TIME_JOBS,
   getJobRankInfo, getActiveBoat, getBestBoatTier, getEquippedStats, applyBankInterest
-} from "./systems/economy.js?v=20261203_000718";
-import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261203_000718";
+} from "./systems/economy.js?v=20261203_001206";
+import { runJobMinigame, stopActiveJobGame } from "./systems/jobsMinigame.js?v=20261203_001206";
 import {
   BUSINESS_DEFS, FARM_EXPAND_PRICES, getPortLevel, isBusinessOpen, autoOmakaseStock, syncBusinessProgress, getFarmDurationMs, harvestFarmPlot, ensureDailyOrders, PRICE_STRATEGIES, BIZ_UPGRADES, ensureBizState, getItemFreshness, getFreshnessEffect, getBizMetrics, getUpgradeCost, upgradeBizFacility, refreshBizIce, stockSingleToBiz, serveGuestOrder, swapAquariumFish, returnAquariumFishToCooler, releaseAquariumFish
-} from "./systems/business.js?v=20261203_000718";
-import { startShopView, stopShopView } from "./systems/shopView.js?v=20261203_000718";
-import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261203_000718";
+} from "./systems/business.js?v=20261203_001206";
+import { startShopView, stopShopView } from "./systems/shopView.js?v=20261203_001206";
+import { CANTEEN_MENU, PROFILE_TITLES, getActiveBuff } from "./systems/social.js?v=20261203_001206";
 import {
   getTotalPearls, isMonthlyPassActive, isWeeklyPassActive, canClaimAnyPass, checkFreePearlMilestones, grantMonthlyPass, grantWeeklyPass, PEARL_PACKS, MONTHLY_PASS_DEF, WEEKLY_PASS_DEF
-} from "./systems/pearlShop.js?v=20261203_000718";
-import { loadGachaBanners } from "./systems/gacha.js?v=20261203_000718";
-import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261203_000718";
-import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261203_000718";
-import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261203_000718";
+} from "./systems/pearlShop.js?v=20261203_001206";
+import { loadGachaBanners } from "./systems/gacha.js?v=20261203_001206";
+import { openPearlShopUI, openGachaUI } from "./systems/phase7UI.js?v=20261203_001206";
+import { verifyAdminAccess, openAdminPanel } from "./systems/adminPanel.js?v=20261203_001206";
+import { syncLoadSlots, persistSlots, createNewSave, ensureSaveDefaults } from "./state/saveManager.js?v=20261203_001206";
 import {
   loadSpeciesMaster, getAllSpecies, getSpeciesById, rollCatch, rollShellfish, rollNetHaul, getShellMethodForArea
-} from "./systems/fishingEngine.js?v=20261203_000718";
-import { FishingScene } from "./scenes/fishingScene.js?v=20261203_000718";
+} from "./systems/fishingEngine.js?v=20261203_001206";
+import { FishingScene } from "./scenes/fishingScene.js?v=20261203_001206";
 
 
 // ===== オンライン／オフライン履歴 ＆ 右上人数バッジ同期 ＆ 「合わせる」スタミナ消費 =====
@@ -1294,22 +1294,47 @@ function openMyProfileEditModal() {
   };
 }
 
-async function openOtherProfileModal(targetUid) {
-  if (!targetUid) return;
-  if (targetUid === getCurrentUid()) { openMyProfileEditModal(); return; }
+function getEffectiveMySenderInfo() {
+  let s = typeof currentSave === "function" ? currentSave() : null;
+  if (!s && typeof slots !== "undefined" && Array.isArray(slots)) {
+    const valid = slots.filter((item) => item && typeof item === "object" && String(item.name || "").trim());
+    if (valid.length) {
+      valid.sort((a, b) => Number(b.updatedAt || b.savedAt || b.lastPlayedAt || 0) - Number(a.updatedAt || a.savedAt || a.lastPlayedAt || 0));
+      s = valid[0];
+    }
+  }
+  const disp = s?.name
+    ? (typeof formatRosterDisplayName === "function" ? formatRosterDisplayName(s.name) : String(s.name))
+    : "漁師";
+  return {
+    name: disp || "漁師",
+    title: s?.profile?.title || "見習い漁師"
+  };
+}
 
-  openModal("👤 プロフィール読み込み中...", `<p class="muted">取得中...</p>`);
-  const prof = await fetchPublicProfile(targetUid);
-  const live = remotePlayersCache[targetUid];
-  if (!prof && !live) {
-    openModal("👤 プロフィール", `<p class="muted">このプレイヤーの公開プロフィールはまだありません。</p>`);
+async function openOtherProfileModal(targetUid, fallbackName = "") {
+  const uid = String(targetUid || "").trim();
+  if (!uid) {
+    openModal(
+      `👤 ${escapeHtml(fallbackName || "プレイヤー")}`,
+      `<p class="muted">このプレイヤーのIDが見つかりませんでした。</p>`
+    );
+    return;
+  }
+  if (typeof getCurrentUid === "function" && uid === getCurrentUid()) {
+    if (typeof openMyProfileEditModal === "function") openMyProfileEditModal();
     return;
   }
 
-  const name = prof?.name || live?.name || "名無しの漁師";
+  openModal("👤 プロフィール読み込み中...", `<p class="muted">取得中...</p>`);
+  const prof = typeof fetchPublicProfile === "function" ? await fetchPublicProfile(uid) : null;
+  const live = (typeof remotePlayersCache === "object" && remotePlayersCache) ? remotePlayersCache[uid] : null;
+
+  const rawName = prof?.name || live?.name || fallbackName || "名無しの漁師";
+  const name = typeof formatRosterDisplayName === "function" ? formatRosterDisplayName(rawName) : rawName;
   const title = prof?.title || live?.title || "見習い漁師";
-  const bio = prof?.bio || "よろしくお願いします！";
-  const isFriend = !!friendsCache[targetUid];
+  const bio = prof?.bio || (!prof && !live ? "まだ詳細プロフィールが公開されていませんが、フレンド申請を送れます。" : "よろしくお願いします！");
+  const isFriend = Boolean(typeof friendsCache === "object" && friendsCache && friendsCache[uid]);
 
   openModal(`👤 ${escapeHtml(name)} さんのプロフィール`, `
     <div class="bank-box">
@@ -1336,13 +1361,23 @@ async function openOtherProfileModal(targetUid) {
 
   if ($("btn-send-freq")) {
     $("btn-send-freq").onclick = async () => {
-      const save = currentSave();
-      const ok = await sendFriendRequest(targetUid, { name: save.name, title: save.profile?.title });
-      if (ok) { audioEngine.playCash(); alert(`${name}さんにフレンド申請を送りました！`); closeModal(); }
-      else { audioEngine.playFail(); alert("申請に失敗しました（オンライン状態を確認してください）"); }
+      const sender = getEffectiveMySenderInfo();
+      const ok = typeof sendFriendRequest === "function"
+        ? await sendFriendRequest(uid, { name: sender.name, title: sender.title })
+        : false;
+      if (ok) {
+        if (typeof audioEngine !== "undefined" && audioEngine?.playCash) audioEngine.playCash();
+        alert(`${name}さんにフレンド申請を送りました！`);
+        closeModal();
+      } else {
+        if (typeof audioEngine !== "undefined" && audioEngine?.playFail) audioEngine.playFail();
+        alert("申請に失敗しました（オンライン状態を確認してください）");
+      }
     };
   }
-  $("btn-prof-chat").onclick = openChatAndFriendsModal;
+  if ($("btn-prof-chat") && typeof openChatAndFriendsModal === "function") {
+    $("btn-prof-chat").onclick = openChatAndFriendsModal;
+  }
 }
 
 let pendingPurchasesCache = {};
@@ -3748,6 +3783,16 @@ async function resolvePlayerUidByName(targetName) {
     }
   } catch (_) {}
 
+  try {
+    const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+    const db = getDatabase();
+    const normKey = clean.toLowerCase().replace(/\s+/g, "_");
+    const snap = await get(ref(db, `playerNames/${normKey}`));
+    if (snap.exists() && snap.val()?.uid) {
+      return String(snap.val().uid);
+    }
+  } catch (_) {}
+
   return "";
 }
 
@@ -3773,7 +3818,7 @@ async function openRosterPlayerProfile(uid, name) {
   }
 
   if (resolvedUid && typeof openOtherProfileModal === "function") {
-    await openOtherProfileModal(resolvedUid);
+    await openOtherProfileModal(resolvedUid, targetDisp);
     return;
   }
 

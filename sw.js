@@ -1,4 +1,4 @@
-const CACHE_NAME = "sakana-san-20261203_000718";
+const CACHE_NAME = "sakana-san-20261203_001206";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
